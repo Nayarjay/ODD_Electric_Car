@@ -1,0 +1,407 @@
+/* ============================================================
+   Electro Runner — style.css
+   Style simple, moderne, responsive. Aucune image externe.
+   ============================================================ */
+
+:root {
+  --bg-dark: #0d1b2a;
+  --bg-card: #16263d;
+  --bg-card-light: #1f3552;
+  --accent-green: #3ddc84;
+  --accent-blue: #38b6ff;
+  --accent-orange: #ff9f43;
+  --accent-red: #ff5e57;
+  --text-main: #f0f4f8;
+  --text-muted: #9fb3c8;
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #0d1b2a 0%, #11263f 60%, #0e3325 100%);
+  color: var(--text-main);
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Gestion des écrans ---------- */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* L'écran de jeu prend toute la hauteur disponible */
+#screen-game.active {
+  height: 100%;
+  padding: 8px;
+  justify-content: flex-start;
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Titres ---------- */
+.title {
+  font-size: 2rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
+}
+
+.title.small {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+/* ---------- Statistiques (accueil / boutique) ---------- */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--bg-card-light);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.green { color: var(--accent-green); }
+
+/* ---------- Boutons ---------- */
+.btn-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+  color: var(--text-main);
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:hover { filter: brightness(1.12); }
+
+.btn-primary {
+  background: linear-gradient(90deg, #2bb673, var(--accent-green));
+  color: #06281a;
+}
+
+.btn-secondary {
+  background: linear-gradient(90deg, #2086c7, var(--accent-blue));
+  color: #04243a;
+}
+
+.btn-ghost {
+  background: var(--bg-card-light);
+  color: var(--text-muted);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 94, 87, 0.4);
+  color: var(--accent-red);
+  font-size: 0.9rem;
+  padding: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* ---------- HUD de jeu ---------- */
+#hud {
+  width: 100%;
+  background: rgba(13, 27, 42, 0.85);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.hud-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hud-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-label {
+  font-size: 0.75rem;
+  width: 92px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  transition: width 0.15s linear;
+}
+
+.bar-fill.energy {
+  background: linear-gradient(90deg, #2bb673, var(--accent-green));
+}
+
+.bar-fill.pollution {
+  background: linear-gradient(90deg, #777, #2b2b2b);
+  width: 0%;
+}
+
+/* ---------- Zone de jeu / canvas ---------- */
+#game-area {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 0;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 420px;
+  border-radius: var(--radius);
+  background: #2b2b33;
+  touch-action: none; /* évite le scroll pendant les taps sur mobile */
+  display: block;
+  object-fit: contain;
+}
+
+#boost-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(56, 182, 255, 0.2);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Game over ---------- */
+.result-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-card-light);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.result-row span { color: var(--text-muted); }
+
+/* ---------- Message pédagogique ---------- */
+.pedago-message {
+  background: rgba(61, 220, 132, 0.1);
+  border-left: 3px solid var(--accent-green);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #c9efd9;
+  min-height: 20px;
+}
+
+/* ---------- Boutique ---------- */
+#shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.shop-item {
+  background: var(--bg-card-light);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop-item-info { flex: 1; }
+
+.shop-item-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.shop-item-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.shop-item-level {
+  font-size: 0.75rem;
+  color: var(--accent-blue);
+}
+
+.shop-buy {
+  background: linear-gradient(90deg, #2bb673, var(--accent-green));
+  color: #06281a;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.shop-buy:hover:not(:disabled) { filter: brightness(1.12); }
+.shop-buy:active:not(:disabled) { transform: scale(0.96); }
+
+.shop-buy:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- Aide ---------- */
+.help-title {
+  font-size: 0.95rem;
+  margin: 14px 0 4px;
+  color: var(--accent-green);
+}
+
+.help-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  .title { font-size: 1.6rem; }
+  .card { padding: 20px 16px; }
+  .bar-label { width: 80px; font-size: 0.7rem; }
+}
