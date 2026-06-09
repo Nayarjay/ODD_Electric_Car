@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Electro Runner — Passe à l'électrique !</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ================= ÉCRAN ACCUEIL ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="card">
+        <h1 class="title">⚡ Electro Runner</h1>
+        <p class="subtitle">Passe de la voiture thermique à la voiture électrique</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Voiture</span>
+            <span class="stat-value" id="home-car-level">Thermique</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Crédits verts</span>
+            <span class="stat-value green" id="home-coins">0 🪙</span>
+          </div>
+        </div>
+
+        <div class="btn-column">
+          <button class="btn btn-primary" id="btn-play">▶ Jouer</button>
+          <button class="btn btn-secondary" id="btn-shop-home">🛒 Boutique</button>
+          <button class="btn btn-ghost" id="btn-help">❓ Aide rapide</button>
+          <button class="btn btn-danger-ghost" id="btn-reset">🗑 Réinitialiser la progression</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉCRAN DE JEU ================= -->
+    <section id="screen-game" class="screen">
+      <!-- HUD au-dessus du canvas -->
+      <div id="hud">
+        <div class="hud-top">
+          <div class="hud-item">
+            <span class="hud-label">Distance</span>
+            <span class="hud-value" id="hud-distance">0 m</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Crédits du run</span>
+            <span class="hud-value green" id="hud-coins">0 🪙</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Voiture</span>
+            <span class="hud-value" id="hud-car">Thermique</span>
+          </div>
+        </div>
+        <div class="hud-bars">
+          <div class="bar-wrap">
+            <span class="bar-label">🔋 Énergie</span>
+            <div class="bar"><div class="bar-fill energy" id="bar-energy"></div></div>
+          </div>
+          <div class="bar-wrap">
+            <span class="bar-label">💨 Pollution</span>
+            <div class="bar"><div class="bar-fill pollution" id="bar-pollution"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone de jeu : le canvas dessine la route, la voiture et les objets -->
+      <div id="game-area">
+        <canvas id="game-canvas" width="400" height="640"></canvas>
+        <div id="boost-hint" class="hidden">ESPACE = Boost ⚡</div>
+      </div>
+    </section>
+
+    <!-- ================= ÉCRAN GAME OVER ================= -->
+    <section id="screen-gameover" class="screen">
+      <div class="card">
+        <h2 class="title small">🏁 Fin de course</h2>
+
+        <div class="result-grid">
+          <div class="result-row"><span>Distance parcourue</span><strong id="go-distance">0 m</strong></div>
+          <div class="result-row"><span>Score final</span><strong id="go-score">0</strong></div>
+          <div class="result-row"><span>Crédits gagnés</span><strong class="green" id="go-credits">+0 🪙</strong></div>
+          <div class="result-row"><span>Pollution finale</span><strong id="go-pollution">0</strong></div>
+          <div class="result-row"><span>Voiture</span><strong id="go-car">Thermique</strong></div>
+        </div>
+
+        <p class="pedago-message" id="go-message"></p>
+
+        <div class="btn-column">
+          <button class="btn btn-primary" id="btn-replay">🔄 Rejouer</button>
+          <button class="btn btn-secondary" id="btn-shop-go">🛒 Boutique</button>
+          <button class="btn btn-ghost" id="btn-home-go">🏠 Accueil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉCRAN BOUTIQUE ================= -->
+    <section id="screen-shop" class="screen">
+      <div class="card">
+        <h2 class="title small">🛒 Boutique</h2>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Voiture</span>
+            <span class="stat-value" id="shop-car-level">Thermique</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Crédits verts</span>
+            <span class="stat-value green" id="shop-coins">0 🪙</span>
+          </div>
+        </div>
+
+        <!-- Les cartes d'upgrade sont générées par game.js -->
+        <div id="shop-list"></div>
+
+        <p class="pedago-message" id="shop-message"></p>
+
+        <div class="btn-column">
+          <button class="btn btn-primary" id="btn-play-shop">▶ Jouer</button>
+          <button class="btn btn-ghost" id="btn-back-shop">⬅ Retour</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉCRAN AIDE ================= -->
+    <section id="screen-help" class="screen">
+      <div class="card">
+        <h2 class="title small">❓ Aide rapide</h2>
+
+        <h3 class="help-title">🎯 Objectif</h3>
+        <p class="help-text">
+          Roule le plus loin possible, collecte les bonus verts, évite la pollution.
+          Gagne des crédits verts et améliore ta voiture jusqu'à l'électrique premium :
+          plus elle est électrique, plus elle est agréable à conduire !
+        </p>
+
+        <h3 class="help-title">⌨️ Contrôles PC</h3>
+        <p class="help-text">
+          <strong>← / →</strong> : changer de voie<br>
+          <strong>Espace</strong> : boost (Électrique premium uniquement)
+        </p>
+
+        <h3 class="help-title">📱 Contrôles mobile</h3>
+        <p class="help-text">
+          <strong>Tap à gauche</strong> de l'écran : voie de gauche<br>
+          <strong>Tap à droite</strong> de l'écran : voie de droite
+        </p>
+
+        <h3 class="help-title">🧩 Objets</h3>
+        <p class="help-text">
+          🔋 Batterie : +énergie &nbsp;|&nbsp; ⚡ Borne : ++énergie<br>
+          🪙 Pièce verte : +crédits &nbsp;|&nbsp; 🍃 Feuille : bonus éco<br>
+          🚧 Obstacle : -énergie &nbsp;|&nbsp; 🛢️ Bidon : +pollution<br>
+          💨 Nuage noir : ++pollution
+        </p>
+
+        <div class="btn-column">
+          <button class="btn btn-ghost" id="btn-back-help">⬅ Retour</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
