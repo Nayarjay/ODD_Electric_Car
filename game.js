@@ -23,6 +23,11 @@ const CAR_H = 92;
 const CAR_Y = GAME_H - CAR_H - 24;           // position verticale fixe de la voiture
 const OBJ_SIZE = 46;                          // taille des objets qui tombent
 
+// Les taux du brief (energyDrain, pollutionRate) sont exprimés "par frame".
+// On cale la frame logique à 30 fps pour que les runs durent assez longtemps
+// tout en conservant les ratios entre niveaux de voiture et upgrades.
+const TICK = 30;
+
 // Niveaux de voiture (valeurs imposées par le brief)
 const CAR_LEVELS = [
   null, // index 0 inutilisé : les niveaux vont de 1 à 4
@@ -417,10 +422,9 @@ function update(dt) {
   const speed = (s.speed + run.distance / 2000) * boostFactor;
 
   // Avancement : distance, énergie, pollution
-  // Les taux du brief sont "par frame" à 60 fps → on multiplie par dt * 60.
-  run.distance += speed * dt * 6;                 // ~30 m/s à vitesse 5
-  run.energy -= s.energyDrain * dt * 60;
-  run.pollution += s.pollutionRate * dt * 60 * 0.1; // pollution ambiante du moteur
+  run.distance += speed * dt * 6;                    // ~30 m/s à vitesse 5
+  run.energy -= s.energyDrain * dt * TICK;
+  run.pollution += s.pollutionRate * dt * TICK * 0.1; // pollution ambiante du moteur
 
   // Défilement visuel de la route
   run.roadOffset = (run.roadOffset + speed * 60 * dt) % 48;
