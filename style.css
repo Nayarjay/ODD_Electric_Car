@@ -181,6 +181,30 @@ body {
   transform: none;
 }
 
+/* ---------- Logo partenaire ---------- */
+.sponsor {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sponsor-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.sponsor-logo {
+  width: 190px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
 /* ---------- HUD de jeu ---------- */
 #hud {
   width: 100%;
