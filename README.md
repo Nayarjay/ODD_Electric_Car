@@ -41,7 +41,3 @@ python -m http.server 8741
 L'équilibrage se règle dans les constantes en tête de `game.js`
 (`CAR_LEVELS`, `OBJECT_TYPES`, `UPGRADES`, `TICK`).
 
-## 🚀 Déploiement
-
-Site 100 % statique : déposer les 3 fichiers sur GitHub Pages, Netlify ou
-Vercel suffit..
