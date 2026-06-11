@@ -44,4 +44,4 @@ L'équilibrage se règle dans les constantes en tête de `game.js`
 ## 🚀 Déploiement
 
 Site 100 % statique : déposer les 3 fichiers sur GitHub Pages, Netlify ou
-Vercel suffit.
+Vercel suffit..
